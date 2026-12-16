@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+
+# Nếu URL không phải file thật (CSS, JS, ảnh) và không phải thư mục thật
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Chuyển toàn bộ về index.php kèm tham số url và giữ nguyên query string (?q=...)
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L] 

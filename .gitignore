@@ -1,0 +1,11 @@
+# Uploaded user images
+/public/assets/uploads/*
+!/public/assets/uploads/.gitkeep
+
+# Local environment / IDE / OS files
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
