@@ -1,3 +1,6 @@
+# Composer dependencies
+/vendor/
+
 # Uploaded user images
 /public/assets/uploads/*
 !/public/assets/uploads/.gitkeep
