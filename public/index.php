@@ -21,6 +21,9 @@ Middleware::startSession();
 $router = new Router();
 
 // Trang chủ (yêu cầu đăng nhập)
+$router->get('/', function (): void {
+    Middleware::redirect(!empty($_SESSION['user_id']) ? 'home' : 'login');
+});
 $router->get('/home', [AuthController::class, 'index']);//http://localhost:8000/home
 
 // Đăng nhập / đăng xuất

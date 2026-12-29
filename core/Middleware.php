@@ -30,7 +30,7 @@ class Middleware
     public static function guest(): void
     {
         if (!empty($_SESSION['user_id'])) {
-            self::redirect('');
+            self::redirect('home');
         }
     }
 
