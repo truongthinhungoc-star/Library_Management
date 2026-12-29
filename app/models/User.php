@@ -44,4 +44,24 @@ class User
 
         return $stmt->fetch();
     }
+
+
+    public function create(array $data): bool
+    {
+        $sql = 'INSERT INTO users (full_name, email, password, phone, address, role, status, created_at)
+                VALUES (:full_name, :email, :password, :phone, :address, :role, :status, NOW())';
+
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute([
+            'full_name' => $data['full_name'],
+            'email' => $data['email'],
+            'password' => password_hash($data['password'], PASSWORD_DEFAULT),
+            'phone' => $data['phone'],
+            'address' => $data['address'],
+            'role' => $data['role'] ?? 'user',
+            'status' => $data['status'] ?? 1,
+        ]);
+    }
 }
+
+
